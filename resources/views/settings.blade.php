@@ -1,77 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings - EduPredict</title>
-    @vite(['resources/css/app.css','resources/js/app.js'])
-</head>
-<body class="bg-gray-100">
+@extends('admin-dashboard')
+@section('title', 'Settings')
+@section('content')
+<main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+    <div class="w-full max-w-4xl mx-auto">
+        <h1 class="text-2xl font-semibold light-mode:text-gray-900 dark-mode:text-gray-100 mb-8">Settings</h1>
 
-<!-- Main Content -->
-<div class="ml-6 p-6">
-
-    <!-- Header -->
-    <header class="flex justify-between items-center mb-6">
-        <div class="text-3xl font-semibold">Settings</div>
-        <div class="flex items-center space-x-4">
-            <span class="font-medium">Patrick Omary</span>
-            <img src="{{ asset('images\icons8-admin-48.png') }}" alt="profile" class="rounded-full">
+        <!-- Add New User Form -->
+        <div class="glass-effect rounded-lg p-6 mb-6 light-mode:border-gray-100 dark-mode:border-gray-700 transition duration-300 card-hover">
+            <h2 class="text-xl font-semibold light-mode:text-gray-900 dark-mode:text-gray-100 mb-4">Add New User</h2>
+            <form action="{{ route('store') }}" method="POST" class="space-y-4">
+                @csrf
+                <div>
+                    <label for="user_name" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Name</label>
+                    <input type="text" name="name" id="user_name" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <div>
+                    <label for="user_email" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Email</label>
+                    <input type="email" name="email" id="user_email" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <div>
+                    <label for="user_password" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Password</label>
+                    <input type="password" name="password" id="user_password" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <input type="hidden" name="role" value="user">
+                <button type="submit" class="w-full button-primary px-4 py-2 rounded-lg font-medium shadow hover:shadow-md transform transition-all duration-300">Add User</button>
+            </form>
         </div>
-    </header>
 
-    <!-- Account Settings Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Account Settings</h2>
-        <form action="#" method="POST">
-            <div class="mb-4">
-                <label for="name" class="block text-gray-700">Name</label>
-                <input type="text" id="name" name="name" class="mt-2 px-4 py-2 w-full bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Enter your name">
-            </div>
-            <div class="mb-4">
-                <label for="email" class="block text-gray-700">Email Address</label>
-                <input type="email" id="email" name="email" class="mt-2 px-4 py-2 w-full bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Enter your email">
-            </div>
-            <div class="mb-4">
-                <label for="password" class="block text-gray-700">Password</label>
-                <input type="password" id="password" name="password" class="mt-2 px-4 py-2 w-full bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Enter new password">
-            </div>
-            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-500">Save Changes</button>
-        </form>
-    </section>
+        <!-- Add New Admin Form -->
+        <div class="glass-effect rounded-lg p-6 mb-6 light-mode:border-gray-100 dark-mode:border-gray-700 transition duration-300 card-hover">
+            <h2 class="text-xl font-semibold light-mode:text-gray-900 dark-mode:text-gray-100 mb-4">Add New Admin</h2>
+            <form action="{{ route('store') }}" method="POST" class="space-y-4">
+                @csrf
+                <div>
+                    <label for="admin_name" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Name</label>
+                    <input type="text" name="name" id="admin_name" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <div>
+                    <label for="admin_email" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Email</label>
+                    <input type="email" name="email" id="admin_email" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <div>
+                    <label for="admin_password" class="block text-sm font-medium light-mode:text-gray-600 dark-mode:text-gray-400">Password</label>
+                    <input type="password" name="password" id="admin_password" required
+                        class="mt-1 w-full px-4 py-2 light-mode:bg-gray-50 dark-mode:bg-gray-700 light-mode:border-gray-100 dark-mode:border-gray-600 border rounded-lg light-mode:text-gray-900 dark-mode:text-gray-100 light-mode:placeholder-gray-300 dark-mode:placeholder-gray-400 focus:outline-none focus:ring-2 light-mode:focus:ring-gray-200 dark-mode:focus:ring-gray-600 transition-all duration-300">
+                </div>
+                <input type="hidden" name="role" value="admin">
+                <button type="submit" class="w-full bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 font-medium shadow hover:shadow-md transform transition-all duration-300">Add Admin</button>
+            </form>
+        </div>
 
-    <!-- Notification Preferences Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Notification Preferences</h2>
-        <form action="#" method="POST">
-            <div class="flex items-center justify-between mb-4">
-                <label for="email-notifications" class="text-gray-700">Email Notifications</label>
-                <input type="checkbox" id="email-notifications" class="form-checkbox h-5 w-5 text-blue-600">
-            </div>
-            <div class="flex items-center justify-between mb-4">
-                <label for="sms-notifications" class="text-gray-700">SMS Notifications</label>
-                <input type="checkbox" id="sms-notifications" class="form-checkbox h-5 w-5 text-blue-600">
-            </div>
-            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-500">Save Preferences</button>
-        </form>
-    </section>
+       
+        <!-- Logout Form -->
+        <div class="glass-effect rounded-lg p-6 light-mode:border-gray-100 dark-mode:border-gray-700 transition duration-300 card-hover">
+            <h2 class="text-xl font-semibold light-mode:text-gray-900 dark-mode:text-gray-100 mb-4">Logout</h2>
+            <form action="{{ route('logout') }}" method="POST" class="space-y-4">
+                @csrf
+                <button type="submit" class="w-full bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium shadow hover:shadow-md transform transition-all duration-300">Logout</button>
+            </form>
+        </div>
+    </div>
+</main>
+@endsection
 
-    <!-- Theme Settings Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Theme Settings</h2>
-        <form action="#" method="POST">
-            <div class="flex items-center justify-between mb-4">
-                <label for="theme" class="text-gray-700">Choose Theme</label>
-                <select id="theme" class="bg-gray-50 border border-gray-300 rounded-md p-2 text-gray-700 focus:ring-2 focus:ring-blue-600">
-                    <option value="light">Light Mode</option>
-                    <option value="dark">Dark Mode</option>
-                </select>
-            </div>
-            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-500">Save Theme</button>
-        </form>
-    </section>
-
-</div>
-
-</body>
-</html>

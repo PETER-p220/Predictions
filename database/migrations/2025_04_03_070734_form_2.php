@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('form_1s', function (Blueprint $table) {
+        Schema::create('form_2s', function (Blueprint $table) {
             $table->id();
             $table->string('candidate_no');
             $table->string('sex');
@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('swahili');
             $table->string('geography');
             $table->string('history');
+            $table->string('average');
             $table->timestamps();
         });
     }
@@ -33,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('form_1s');
+        Schema::dropIfExists('form_2s');
     }
 };

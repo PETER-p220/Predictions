@@ -14,6 +14,8 @@
 
 </head>
 <body>
+@vite(['resources/css/app.css','resources/js/app.js'])
+
     <div class="container">
         <h1 class="mt-4">Student Predicted Scores</h1>
 

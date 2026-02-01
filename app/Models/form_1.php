@@ -14,8 +14,6 @@ class form_1 extends Model
     public $primaryKey='id';
     public $fillable=['candidate_no','average','sex','physics','chemistry','biology','mathematics','swahili','english','geography','civics','history'];
 
-    use Searchable;
-   
 
     use HasFactory;
 

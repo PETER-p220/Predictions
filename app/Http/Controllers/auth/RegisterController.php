@@ -32,11 +32,12 @@ class RegisterController extends Controller
     $user->password = Hash::make($request->input('password')); // Hash the password
     $user->save();
 
+
     // Log the user in after registration
     Auth::login($user);
 
     if ($user->role==='admin'){
-        return redirect()->route('admin');
+        return redirect()->route('admin-dashboard');
     }
     // Redirect to the homepage
     return redirect()->route('homepage');
@@ -74,4 +75,5 @@ public function search(Request $request)
         return redirect('studentEdit');
 
     }
+
 }

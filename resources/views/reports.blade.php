@@ -1,111 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports - EduPredict</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>At Risk Students Reports (Forms 1-4)</title>
+    @vite(['resources/css/app.css','resources/js/app.js'])
+    <style>
+        /* Custom styles for enhanced UI/UX */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
+        }
+        .gradient-header {
+            background: linear-gradient(90deg, #1e40af 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        .btn-download {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: linear-gradient(to right, #f59e0b, #d97706);
+        }
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(234, 179, 8, 0.5);
+            background: linear-gradient(to right, #fbbf24, #ea580c);
+        }
+        .btn-download:focus {
+            outline: none;
+            ring: 3px solid #1e40af;
+        }
+        .btn-download::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        .btn-download:hover::after {
+            left: 100%;
+        }
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            .text-5xl {
+                font-size: 2.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-@vite(['resources/css/app.css','resources/js/app.js'])
-
-<body class="bg-gray-100">
-
+<body class="min-h-screen">
 <!-- Main Content -->
-<div class="ml-6 p-8">
-
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-6xl">
     <!-- Header -->
-    <header class="flex justify-between items-center mb-8">
-        <div class="text-3xl font-semibold">Reports</div>
-        <div class="flex items-center space-x-4">
-            <span class="font-medium">Petram Future</span>
-            <img src="images\icons8-admin-48.png" alt="profile" class="rounded-full">
-        </div>
+    <header class="mb-16 text-center">
+        <h1 class="text-5xl font-extrabold gradient-header mb-4">At-Risk Students Reports</h1>
+        <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">Access comprehensive reports to identify and support at-risk students across Forms 1 to 4 for improved academic outcomes.</p>
     </header>
-
-    <!-- Report Download Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
-        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Download Performance Reports</h2>
-        <p class="text-lg text-gray-700 mb-6">Download detailed academic performance reports or generate new ones based on recent data.</p>
-
-        <!-- Download Report Buttons -->
-        <div class="space-x-4">
-            <a href="#" class="px-6 py-2 bg-green-600 text-white font-semibold rounded-md hover:bg-green-500">Download Average Prediction Report</a>
-            <a href="#" class="px-6 py-2 bg-yellow-600 text-white font-semibold rounded-md hover:bg-yellow-500">Download Final Exam Prediction</a>
-        </div>
-    </section>
-
-    <!-- Detailed Performance Report Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
-        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Detailed Performance Report</h2>
-
-        <!-- Table for Performance Data -->
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white table-auto shadow-md rounded-lg">
-                <thead>
-                    <tr class="bg-blue-600 text-white">
-                        <th class="px-4 py-2 text-left">Subject</th>
-                        <th class="px-4 py-2 text-left">Grade</th>
-                        <th class="px-4 py-2 text-left">Date</th>
-                        <th class="px-4 py-2 text-left">Comments</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="border-b">
-                        <td class="px-4 py-2">Math</td>
-                        <td class="px-4 py-2">B+</td>
-                        <td class="px-4 py-2">Jan 15, 2025</td>
-                        <td class="px-4 py-2 text-gray-500">Needs improvement in algebra</td>
-                    </tr>
-                    <tr class="border-b">
-                        <td class="px-4 py-2">English</td>
-                        <td class="px-4 py-2">A</td>
-                        <td class="px-4 py-2">Jan 18, 2025</td>
-                        <td class="px-4 py-2 text-gray-500">Excellent essay on literature</td>
-                    </tr>
-                    <tr class="border-b">
-                        <td class="px-4 py-2">Science</td>
-                        <td class="px-4 py-2">B</td>
-                        <td class="px-4 py-2">Jan 20, 2025</td>
-                        <td class="px-4 py-2 text-gray-500">Needs to improve lab performance</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- Previously Generated Reports Section -->
-    <section class="bg-white p-6 rounded-lg shadow-lg">
-        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Previously Generated Reports</h2>
-
-        <div class="space-y-4">
-            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg shadow-sm">
-                <div>
-                    <h4 class="font-medium text-lg">January 2025 GPA Report</h4>
-                    <p class="text-sm text-gray-500">Generated on: Jan 25, 2025</p>
-                </div>
-                <div>
-                    <a href="#" class="text-blue-600 hover:text-blue-500">View Report</a>
-                </div>
+    <!-- Reports Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <!-- Form 1 At Risk Reports -->
+        <section class="card p-8 rounded-3xl" aria-labelledby="form1-title">
+            <h2 id="form1-title" class="text-2xl font-bold text-gray-900 mb-4">Form 1 - At Risk Students</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">Download reports to identify at-risk students in Form 1 and plan targeted interventions.</p>
+            <div>
+                <a href="http://127.0.0.1:8000/at_risk" class="inline-block px-7 py-3.5 text-white font-semibold rounded-xl btn-download focus:ring-4 focus:ring-blue-500" aria-label="Download Final Exam Prediction for Form 1">Download Final Exam Prediction</a>
             </div>
-            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg shadow-sm">
-                <div>
-                    <h4 class="font-medium text-lg">Math Performance Report</h4>
-                    <p class="text-sm text-gray-500">Generated on: Jan 20, 2025</p>
-                </div>
-                <div>
-                    <a href="#" class="text-blue-600 hover:text-blue-500">View Report</a>
-                </div>
+        </section>
+
+        <!-- Form 2 At Risk Reports -->
+        <section class="card p-8 rounded-3xl" aria-labelledby="form2-title">
+            <h2 id="form2-title" class="text-2xl font-bold text-gray-900 mb-4">Form 2 - At Risk Students</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">Download reports to support at-risk students in Form 2 with tailored academic strategies.</p>
+            <div>
+                <a href="http://127.0.0.1:8000/at_risk_2" class="inline-block px-7 py-3.5 text-white font-semibold rounded-xl btn-download focus:ring-4 focus:ring-blue-500" aria-label="Download Final Exam Prediction for Form 2">Download Final Exam Prediction</a>
             </div>
-            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg shadow-sm">
-                <div>
-                    <h4 class="font-medium text-lg">Final Exam Prediction Report</h4>
-                    <p class="text-sm text-gray-500">Generated on: Jan 30, 2025</p>
-                </div>
-                <div>
-                    <a href="#" class="text-blue-600 hover:text-blue-500">View Report</a>
-                </div>
+        </section>
+
+        <!-- Form 3 At Risk Reports -->
+        <section class="card p-8 rounded-3xl" aria-labelledby="form3-title">
+            <h2 id="form3-title" class="text-2xl font-bold text-gray-900 mb-4">Form 3 - At Risk Students</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">Download reports to monitor and assist at-risk students in Form 3 for better performance.</p>
+            <div>
+                <a href="http://127.0.0.1:8000/at_risk_3" class="inline-block px-7 py-3.5 text-white font-semibold rounded-xl btn-download focus:ring-4 focus:ring-blue-500" aria-label="Download Final Exam Prediction for Form 3">Download Final Exam Prediction</a>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Form 4 At Risk Reports -->
+        <section class="card p-8 rounded-3xl" aria-labelledby="form4-title">
+            <h2 id="form4-title" class="text-2xl font-bold text-gray-900 mb-4">Form 4 - At Risk Students</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">Download reports to prepare at-risk students in Form 4 for their final examinations.</p>
+            <div>
+                <a href="http://127.0.0.1:8000/at_risk_4" class="inline-block px-7 py-3.5 text-white font-semibold rounded-xl btn-download focus:ring-4 focus:ring-blue-500" aria-label="Download Final Exam Prediction for Form 4">Download Final Exam Prediction</a>
+            </div>
+        </section>
+
+    </div>
 
 </div>
 

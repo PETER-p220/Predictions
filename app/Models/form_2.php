@@ -10,7 +10,7 @@ class form_2 extends Model
     //
     public $table='form_2s';
     public $primaryKey='id';
-    public $fillable=['candidate_no','sex','physics','chemistry','biology','mathematics','swahili','english','geography','civics','history'];
+    public $fillable=['candidate_no','sex','physics','chemistry','biology','mathematics','swahili','english','geography','civics','history','average'];
 
 
     use HasFactory;

@@ -23,10 +23,12 @@ class LoginController extends Controller
             // Authentication passed, redirect to the intended page
             $user = Auth::user();
             if ($user->role ==='admin') {
-                return redirect()->route('admin');
+                return redirect()->route('admin-dashboard');
             }
-            return redirect()->intended('homepage');
-        }
+            if ($user->role ==='user') {
+                return redirect()->route('homepage');
+            }
+            }
 
         // If authentication fails, return to the login page with an error
         dd('User not found');

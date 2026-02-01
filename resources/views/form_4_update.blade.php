@@ -73,18 +73,39 @@ span.psw {
   <div class="container">
 
   <label for="email"><b>Candidate number</b></label>
-    <input type="text" placeholder="enter cdn#" value="{{$user->cdn}}" name="cdn" required>
+    <input type="text" placeholder="Candidate_no" value="{{$user->candidate_no}}" name="candidate_no" required>
 
-    <label for="name"><b>First Name</b></label>
-    <input type="text" placeholder="enter first name" value="{{$user->first_name}}" name="first_name" required>
+    <label for="name"><b>Sex</b></label>
+    <input type="text" placeholder="Sex" value="{{$user->sex}}" name="sex" required>
 
-    <label for="email"><b>Surname</b></label>
-    <input type="text" placeholder="enter surname" value="{{$user->surname}}" name="surname" required>
+    <label for="email"><b>Average</b></label>
+    <input type="text" placeholder="Average" value="{{$user->average}}" name="average" required>
 
-    <label for="name"><b>Last Name</b></label>
-    <input type="text" placeholder="enter first name" value="{{$user->last_name}}" name="last_name" required>
+    <label for="name"><b>Physics</b></label>
+    <input type="text" placeholder="Physics" value="{{$user->physics}}" name="physics" required>
+    <label for="name"><b>Chemistry</b></label>
+    <input type="text" placeholder="Chemistry" value="{{$user->chemistry}}" name="chemistry" required>
+
+    <label for="email"><b>Biology</b></label>
+    <input type="text" placeholder="Biology" value="{{$user->biology}}" name="biology" required>
+
+    <label for="name"><b>Geography</b></label>
+    <input type="text" placeholder="Geography" value="{{$user->geography}}" name="geography" required>
+    <label for="name"><b>Mathematics</b></label>
+    <input type="text" placeholder="Maths" value="{{$user->mathematics}}" name="mathematics" required>
+
+    <label for="email"><b>History</b></label>
+    <input type="text" placeholder="History" value="{{$user->history}}" name="history" required>
+
+    <label for="name"><b>English</b></label>
+    <input type="text" placeholder="english" value="{{$user->english}}" name="english" required>
+    <label for="email"><b>Kiswahili</b></label>
+    <input type="text" placeholder="Kiswahili" value="{{$user->swahili}}" name="swahili" required>
+
+    <label for="name"><b>Civics</b></label>
+    <input type="text" placeholder="Civics" value="{{$user->civics}}" name="civics" required>
 
     <button type="submit">Update</button>
-    
+
 </form>
 </div>
